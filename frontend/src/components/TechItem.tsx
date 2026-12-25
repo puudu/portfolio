@@ -11,7 +11,7 @@ const TechItem = ({ name, imgUrl, imgAlt }: Props) => {
   return (
     <div className="flex justify-center bg-custom-brown-4 text-custom-brown-1 rounded-md p-2 ">
       <Image
-        className="w-50 h-50 my-auto"
+        className="w-[50px] h-[50px] my-auto"
         src={imgUrl}
         width={50}
         height={50}

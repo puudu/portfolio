@@ -2,6 +2,7 @@
 import React from "react";
 import Window from "./Window";
 import Image from "next/image";
+import { useDesktop } from "./desktop/WindowManager";
 import RedirectButtom from "./RedirectButtom";
 import { faGithub, faGooglePlay } from "@fortawesome/free-brands-svg-icons";
 import { faGlobe } from "@fortawesome/free-solid-svg-icons";
@@ -25,8 +26,9 @@ const ProjectItem = ({
   deployUrl,
   playStoreUrl,
 }: Props) => {
+  const { tech: activeTech, filterBy } = useDesktop();
   return (
-    <Window title={title} className="flex flex-col">
+    <Window title={title} tags={techs} className="flex flex-col">
       <div className="p-2 grow flex flex-col">
         <div className="group overflow-hidden rounded-xs shrink-0">
           <Image
@@ -40,11 +42,22 @@ const ProjectItem = ({
         <div className="grow mb-4">
           <ul className="flex flex-wrap gap-2 my-2">
             {techs.map((tech, index) => (
-              <li
-                key={index}
-                className="bg-custom-brown-4 text-custom-brown-1 rounded-md px-3 text-lg"
-              >
-                {tech}
+              <li key={index}>
+                <button
+                  type="button"
+                  aria-pressed={tech === activeTech}
+                  title={
+                    tech === activeTech
+                      ? "Quitar filtro"
+                      : `Ver proyectos con ${tech}`
+                  }
+                  onClick={() => filterBy(tech === activeTech ? null : tech)}
+                  className={`cursor-pointer text-custom-brown-1 rounded-md px-3 text-lg hover:bg-custom-brown-5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-custom-brown-5 ${
+                    tech === activeTech ? "bg-custom-brown-5" : "bg-custom-brown-4"
+                  }`}
+                >
+                  {tech}
+                </button>
               </li>
             ))}
           </ul>

@@ -19,6 +19,9 @@ import {
   slideFrom,
   turnOff,
 } from "./animations";
+import { WINDOW_CLOSED_EVENT } from "./events";
+import { useTechParam, writeTechParam } from "./filter";
+import { plural } from "./text";
 
 export type WindowStatus = "open" | "minimized" | "maximized" | "closed";
 
@@ -32,6 +35,8 @@ type Entry = {
 
 type Desktop = {
   entries: Entry[];
+  tech: string | null; // Tecnología por la que se filtra
+  filterBy: (tech: string | null) => void;
   statusOf: (id: string) => WindowStatus;
   setStatus: (id: string, status: WindowStatus) => void;
   reopen: (ids: string[]) => void;
@@ -56,7 +61,13 @@ const MESSAGES: Record<WindowStatus, string> = {
 
 const isVisible = (slot: HTMLElement) => !slot.hidden;
 
-const WindowManager = ({ children }: { children: ReactNode }) => {
+type Props = {
+  techs: string[]; // Tecnologías por las que se puede filtrar
+  children: ReactNode;
+};
+
+const WindowManager = ({ techs, children }: Props) => {
+  const tech = useTechParam(techs);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [message, setMessage] = useState("");
   const slots = useRef(new Map<string, HTMLElement>());
@@ -79,7 +90,7 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
   };
 
   // Aplica el cambio y desliza las ventanas que se hayan movido por él.
-  const commit = (next: Entry[], text: string, changed: string[]) => {
+  const commit = (apply: () => void, text: string, changed: string[]) => {
     const positions = new Map<string, { x: number; y: number }>();
     const locate = (slot: HTMLElement) => {
       const rect = slot.getBoundingClientRect();
@@ -92,16 +103,21 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
     running.current.clear();
 
     flushSync(() => {
-      setEntries(next);
+      apply();
       setMessage(text);
     });
     if (prefersReducedMotion()) return;
 
     // Primero se mide todo y después se anima, para no forzar más cálculos.
     const moves: [string, HTMLElement, number, number][] = [];
+    const arrivals: [string, HTMLElement][] = [];
     slots.current.forEach((slot, id) => {
       const before = positions.get(id);
-      if (!before || !isVisible(slot) || changed.includes(id)) return;
+      if (!isVisible(slot) || changed.includes(id)) return;
+      if (!before) {
+        arrivals.push([id, slot]);
+        return;
+      }
       const after = locate(slot);
       const x = before.x - after.x;
       const y = before.y - after.y;
@@ -110,6 +126,7 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
     for (const [id, slot, x, y] of moves) {
       animate(id, () => slideFrom(slot, x, y));
     }
+    for (const [id, slot] of arrivals) animate(id, () => popIn(slot));
   };
 
   const taskButton = (id: string) =>
@@ -146,10 +163,12 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
         : null;
 
     const rest = entries.filter((entry) => entry.id !== id);
-    commit(
+    const next =
       status === "open"
         ? rest
-        : [...rest, { id, status, slotHeight: slot.offsetHeight }],
+        : [...rest, { id, status, slotHeight: slot.offsetHeight }];
+    commit(
+      () => setEntries(next),
       `${id}: ${MESSAGES[status]}`,
       [id]
     );
@@ -162,6 +181,7 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
         animate(id, () => flyTo(ghost, from, button.getBoundingClientRect()));
       }
     } else if (status === "closed") {
+      window.dispatchEvent(new Event(WINDOW_CLOSED_EVENT));
       taskbarRef.current
         ?.querySelector<HTMLElement>("[data-trash]")
         ?.focus({ preventScroll: true });
@@ -185,15 +205,15 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
 
   const reopen = (ids: string[]) => {
     commit(
-      entries.filter((entry) => !ids.includes(entry.id)),
+      () => setEntries(entries.filter((entry) => !ids.includes(entry.id))),
       ids.length === 1
         ? `${ids[0]}: ${MESSAGES.open}`
-        : `${ids.length} ventanas restauradas`,
+        : `${plural(ids.length, "ventana")} restauradas`,
       ids
     );
     // En el orden de la página, no en el que se cerraron.
     const reopened = Array.from(slots.current)
-      .filter(([id]) => ids.includes(id))
+      .filter(([id, slot]) => ids.includes(id) && isVisible(slot))
       .sort(([, a], [, b]) =>
         a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
       );
@@ -206,9 +226,39 @@ const WindowManager = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const filterBy = (next: string | null) => {
+    const projects = document.getElementById("targetProjects");
+    // Al quitarlo desde la propia tecnología, la página se queda donde está.
+    const fromProjects = projects?.contains(document.activeElement);
+    commit(
+      () => {
+        setEntries(entries.filter((entry) => entry.status !== "maximized"));
+        writeTechParam(next);
+      },
+      next ? `Proyectos filtrados por ${next}` : "Filtro quitado",
+      []
+    );
+    if (!projects || (!next && !fromProjects)) return;
+    (
+      projects.querySelector<HTMLElement>("[data-clear-filter]") ?? projects
+    ).focus({ preventScroll: true });
+    projects.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  };
+
   return (
     <DesktopContext.Provider
-      value={{ entries, statusOf, setStatus, reopen, registerSlot, taskbarRef }}
+      value={{
+        entries,
+        tech,
+        filterBy,
+        statusOf,
+        setStatus,
+        reopen,
+        registerSlot,
+        taskbarRef,
+      }}
     >
       {children}
       <p role="status" className="sr-only">

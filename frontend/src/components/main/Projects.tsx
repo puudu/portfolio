@@ -1,6 +1,7 @@
 import React from "react";
 import ProjectItem from "../ProjectItem";
 import EmptyDesktop from "../desktop/EmptyDesktop";
+import TechFilter from "../desktop/TechFilter";
 import { promises as fs } from "fs";
 
 export default async function Projects() {
@@ -23,10 +24,11 @@ export default async function Projects() {
     );
   }
   return (
-    <div id="targetProjects" className="py-2">
+    <div id="targetProjects" tabIndex={-1} className="py-2 outline-none">
       <h1 className="text-center text-4xl text-custom-brown-5 uppercase">
         Proyectos
       </h1>
+      <TechFilter projects={data.projects} />
       <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-5 mx-2 md:mx-16">
         {data.projects.map(
           (project: {

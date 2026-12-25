@@ -35,6 +35,11 @@ export default async function Tech() {
               name={tech.name}
               imgUrl={tech.image_path}
               imgAlt={tech.name}
+              projectCount={
+                data.projects.filter((project: { technologies: string[] }) =>
+                  project.technologies.includes(tech.name)
+                ).length
+              }
             />
           )
         )}

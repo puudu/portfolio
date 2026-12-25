@@ -12,17 +12,20 @@ import WindowTopButton from "./WindowTopButton";
 type Props = {
   title: string; // Identifica a la ventana en el escritorio: debe ser único
   className?: string;
+  tags?: string[]; // Tecnologías por las que se puede filtrar
   children: ReactNode; // ReactNode permite cualquier contenido React válido
 };
 
-const Window = ({ title, className = "", children }: Props) => {
-  const { entries, statusOf, setStatus, registerSlot } = useDesktop();
+const Window = ({ title, className = "", tags, children }: Props) => {
+  const { entries, tech, statusOf, setStatus, registerSlot } = useDesktop();
   const slotRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const status = statusOf(title);
   const maximized = status === "maximized";
   const slotHeight = entries.find((entry) => entry.id === title)?.slotHeight;
+
+  const filteredOut = tech !== null && tags !== undefined && !tags.includes(tech);
 
   const register = useEffectEvent(registerSlot);
   useEffect(() => {
@@ -76,7 +79,7 @@ const Window = ({ title, className = "", children }: Props) => {
   return (
     <div
       ref={slotRef}
-      hidden={status === "minimized" || status === "closed"}
+      hidden={status === "minimized" || status === "closed" || filteredOut}
       className="h-full min-w-0"
       style={maximized ? { height: slotHeight } : undefined}
     >

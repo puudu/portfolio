@@ -1,6 +1,6 @@
 "use client";
-import Image from "next/image";
 import React from "react";
+import Cat from "../cat/Cat";
 import { useDesktop } from "./WindowManager";
 
 interface Props {
@@ -8,9 +8,11 @@ interface Props {
 }
 
 const EmptyDesktop = ({ ids }: Props) => {
-  const { entries, statusOf, reopen } = useDesktop();
+  const { entries, tech, statusOf, reopen } = useDesktop();
   const statuses = ids.map(statusOf);
 
+  // Con un filtro activo, TechFilter ya avisa de las ventanas que faltan.
+  if (tech) return null;
   if (statuses.some((status) => status === "open" || status === "maximized")) {
     return null;
   }
@@ -26,7 +28,7 @@ const EmptyDesktop = ({ ids }: Props) => {
       <p className="rounded-lg border-3 border-custom-brown-4 px-4 py-2 text-3xl">
         ¿Y ahora qué hago yo?
       </p>
-      <Image src="/img/main/gato.png" width={300} height={300} alt="" />
+      <Cat className="w-[300px]" initialMood="surprised" />
       <button
         type="button"
         onClick={() => reopen(entries.map((entry) => entry.id))}

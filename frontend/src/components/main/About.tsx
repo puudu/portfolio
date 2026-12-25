@@ -1,7 +1,7 @@
 import React from "react";
 import Window from "../Window";
 import Link from "next/link";
-import Image from "next/image";
+import Cat from "../cat/Cat";
 import { promises as fs } from "fs";
 
 export default async function About() {
@@ -57,13 +57,7 @@ export default async function About() {
           <p className="text-justify text-xl md:text-2xl my-auto md:mx-6 2xl:mx-32">
             {data.about_me}
           </p>
-          <Image
-            className="mx-auto 2xl:mx-16"
-            src={data.image_path}
-            width={400}
-            height={400}
-            alt=""
-          />
+          <Cat className="mx-auto w-[400px] max-w-full shrink-0 2xl:mx-16" />
         </div>
       </div>
     </>

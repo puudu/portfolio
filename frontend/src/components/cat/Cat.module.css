@@ -1,0 +1,129 @@
+/* Las medidas son unidades del dibujo, de 1024 × 1024. */
+.cat,
+.cat * {
+  transform-box: view-box;
+}
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
+.gaze {
+  transition: transform 120ms ease-out;
+}
+
+.tail {
+  transform-origin: 948px 624px;
+  animation: sway 3.2s ease-in-out infinite alternate;
+}
+
+.eyes {
+  transform-origin: 767px 447px;
+  animation: blink 5.3s linear infinite;
+}
+
+.head {
+  transform-origin: 780px 540px;
+  transition: transform 300ms ease-out;
+}
+
+.happy .head {
+  transform: translateY(5px) rotate(-3deg);
+}
+
+.happy .tail {
+  animation-duration: 0.9s;
+}
+
+.sleeping .head {
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+.surprised .cat {
+  animation: hop 380ms ease-out;
+}
+
+.surprised .eyes {
+  animation: none;
+  transform: scaleY(1.35);
+}
+
+.typing .pawLeft {
+  animation: tap 180ms ease-in-out infinite alternate;
+}
+
+.typing .pawRight {
+  animation: tap 180ms ease-in-out -180ms infinite alternate;
+}
+
+.float {
+  opacity: 0;
+  animation: float 1.8s ease-out infinite;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes breathe {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(13px);
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes tap {
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat,
+  .cat * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .float {
+    opacity: 1;
+  }
+}

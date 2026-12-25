@@ -81,7 +81,7 @@
         "NodeJS",
         "express",
         "MongoDB",
-        "Tailwind"
+        "TailwindCSS"
       ],
       "url_github": "https://github.com/puudu/busca-servicios",
       "url_deploy": "",
@@ -91,7 +91,7 @@
       "title": "Wallpapers App",
       "description": "Aplicación web diseñada para descargar y compartir fondos de pantalla. Explora una amplia variedad de fondos de pantalla con listas paginadas, utilizando diversos filtros, categorías, tipos de pantalla y opciones de orden. Los usuarios pueden crear una cuenta con tal de enviar sus aportes, los nuevos aportes deben ser aprobados por un administrador del sitio.",
       "screenshot_path": "/img/screenshots/wallpapers.png",
-      "technologies": ["JavaScript", "Python", "Django", "MySQL", "Tailwind"],
+      "technologies": ["JavaScript", "Python", "Django", "MySQL", "TailwindCSS"],
       "url_github": "https://github.com/puudu/django-wallpapers",
       "url_deploy": "",
       "url_playstore": ""
@@ -103,7 +103,7 @@
       "technologies": [
         "ReactJS",
         "NextJS",
-        "Tailwind",
+        "TailwindCSS",
         "JavaScript",
         "TypeScript",
         "Python",
@@ -118,7 +118,7 @@
       "title": "Elemental Queens (Web Card Minigame)",
       "description": "Juego de cartas original desarrollado en React utilizando Vite. El juego cuenta con un tablero principal junto con un registro (Log) que te permite seguir todas las acciones ocurridas durante la partida.",
       "screenshot_path": "/img/screenshots/cardgame.png",
-      "technologies": ["ReactJS", "VITE", "Tailwind"],
+      "technologies": ["ReactJS", "VITE", "TailwindCSS"],
       "url_github": "https://github.com/puudu/react-vite-cardgame",
       "url_deploy": "https://stunning-beijinho-0b19f2.netlify.app/",
       "url_playstore": ""
@@ -136,7 +136,7 @@
       "title": "Locura Achocolatada",
       "description": "Desarrollo de una plataforma web de productos en Django para un cliente real, centrada en la presentación de la gama de chocolates de una tienda. Incluye funcionalidad de comunicación directa a través de WhatsApp con el vendedor.",
       "screenshot_path": "/img/screenshots/choco.png",
-      "technologies": ["Javascript", "Python", "Django", "MySQL", "Tailwind"],
+      "technologies": ["JavaScript", "Python", "Django", "MySQL", "TailwindCSS"],
       "url_github": "https://github.com/puudu/django-locuraachocolatada",
       "url_deploy": "",
       "url_playstore": ""
@@ -145,7 +145,7 @@
       "title": "Web Ducktracio",
       "description": "Landing page hecho con React y Next JS, en donde presento mis videojuegos creados con el motor Unity.",
       "screenshot_path": "/img/screenshots/ducktracio.png",
-      "technologies": ["ReactJS", "NextJS", "Tailwind"],
+      "technologies": ["ReactJS", "NextJS", "TailwindCSS"],
       "url_github": "https://github.com/puudu/ducktracio-web-react",
       "url_deploy": "https://ducktracio.vercel.app/",
       "url_playstore": ""
@@ -158,7 +158,7 @@
         "ReactJS",
         "NextJS",
         "TypeScript",
-        "Tailwind",
+        "TailwindCSS",
         "Python",
         "Django",
         "REST API",

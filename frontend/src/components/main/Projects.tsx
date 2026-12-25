@@ -1,5 +1,6 @@
 import React from "react";
 import ProjectItem from "../ProjectItem";
+import EmptyDesktop from "../desktop/EmptyDesktop";
 import { promises as fs } from "fs";
 
 export default async function Projects() {
@@ -50,6 +51,9 @@ export default async function Projects() {
           )
         )}
       </div>
+      <EmptyDesktop
+        ids={data.projects.map((project: { title: string }) => project.title)}
+      />
     </div>
   );
 }

@@ -3,6 +3,8 @@ import { VT323 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Taskbar from "@/components/desktop/Taskbar";
+import WindowManager from "@/components/desktop/WindowManager";
 
 const font = VT323({
   subsets: ["latin"],
@@ -22,9 +24,12 @@ export default function RootLayout({
   return (
     <html lang="es" className="bg-custom-brown-1">
       <body className={font.className}>
-        <Navbar />
-        {children}
-        <Footer />
+        <WindowManager>
+          <Navbar />
+          {children}
+          <Footer />
+          <Taskbar />
+        </WindowManager>
       </body>
     </html>
   );

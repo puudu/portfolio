@@ -5,31 +5,37 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { faSquare } from "@fortawesome/free-regular-svg-icons";
-import React, { ReactNode, useEffect, useId, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useEffectEvent, useId, useRef } from "react";
+import { useDesktop } from "./desktop/WindowManager";
 import WindowTopButton from "./WindowTopButton";
 
 type Props = {
-  title: string;
+  title: string; // Identifica a la ventana en el escritorio: debe ser único
   className?: string;
   children: ReactNode; // ReactNode permite cualquier contenido React válido
 };
 
 const Window = ({ title, className = "", children }: Props) => {
-  const [collapsed, setCollapsed] = useState(false);
-  // Alto que ocupaba la ventana antes de maximizarla; null si no lo está.
-  // Reserva su hueco para que la página no salte.
-  const [reservedHeight, setReservedHeight] = useState<number | null>(null);
+  const { entries, statusOf, setStatus, registerSlot } = useDesktop();
   const slotRef = useRef<HTMLDivElement>(null);
   const windowRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  const maximized = reservedHeight !== null;
+  const status = statusOf(title);
+  const maximized = status === "maximized";
+  const slotHeight = entries.find((entry) => entry.id === title)?.slotHeight;
 
+  const register = useEffectEvent(registerSlot);
+  useEffect(() => {
+    if (slotRef.current) return register(title, slotRef.current);
+  }, [title]);
+
+  const restore = useEffectEvent(() => setStatus(title, "open"));
   useEffect(() => {
     if (!maximized) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setReservedHeight(null);
+        restore();
         return;
       }
       if (event.key !== "Tab" || !windowRef.current) return;
@@ -60,28 +66,19 @@ const Window = ({ title, className = "", children }: Props) => {
     };
   }, [maximized]);
 
-  const toggleCollapsed = () => {
-    setReservedHeight(null);
-    setCollapsed(!collapsed);
-  };
-
-  const toggleMaximized = () => {
-    setReservedHeight(maximized ? null : slotRef.current?.offsetHeight ?? 0);
-    setCollapsed(false);
-  };
-
   // Un enlace a otra sección debe dejar ver la página.
   const onContentClick = (event: React.MouseEvent) => {
-    if ((event.target as Element).closest('a[href^="#"]')) {
-      setReservedHeight(null);
+    if (maximized && (event.target as Element).closest('a[href^="#"]')) {
+      setStatus(title, "open");
     }
   };
 
   return (
     <div
       ref={slotRef}
+      hidden={status === "minimized" || status === "closed"}
       className="h-full min-w-0"
-      style={maximized ? { height: reservedHeight } : undefined}
+      style={maximized ? { height: slotHeight } : undefined}
     >
       <div
         ref={windowRef}
@@ -89,14 +86,10 @@ const Window = ({ title, className = "", children }: Props) => {
         aria-modal={maximized || undefined}
         aria-labelledby={titleId}
         className={`flex flex-col border-3 border-custom-brown-4 rounded-lg bg-custom-brown-1 ${
-          maximized ? "fixed inset-0 z-50" : collapsed ? "" : "h-full"
+          maximized ? "fixed inset-0 z-50" : "h-full"
         }`}
       >
-        <div
-          className={`bg-custom-brown-2 border-custom-brown-4 ${
-            collapsed ? "rounded-md" : "rounded-t-md border-b-3"
-          }`}
-        >
+        <div className="bg-custom-brown-2 border-custom-brown-4 rounded-t-md border-b-3">
           <div className="flex justify-between">
             <h1 id={titleId} className="ml-2 my-auto text-2xl min-w-0">
               {title}
@@ -104,24 +97,23 @@ const Window = ({ title, className = "", children }: Props) => {
             <div className="py-2 flex justify-end shrink-0">
               <WindowTopButton
                 icon={faWindowMinimize}
-                label={`${collapsed ? "Desplegar" : "Minimizar"} ${title}`}
-                onClick={toggleCollapsed}
+                label={`Minimizar ${title}`}
+                onClick={() => setStatus(title, "minimized")}
               />
               <WindowTopButton
                 icon={maximized ? faWindowRestore : faSquare}
                 label={`${maximized ? "Restaurar" : "Maximizar"} ${title}`}
-                onClick={toggleMaximized}
+                onClick={() => setStatus(title, maximized ? "open" : "maximized")}
               />
               <WindowTopButton
                 icon={faXmark}
-                label={`${collapsed ? "Reabrir" : "Cerrar"} ${title}`}
-                onClick={toggleCollapsed}
+                label={`Cerrar ${title}`}
+                onClick={() => setStatus(title, "closed")}
               />
             </div>
           </div>
         </div>
         <div
-          hidden={collapsed}
           onClick={onContentClick}
           className={`grow flex flex-col ${
             maximized ? "min-h-0 overflow-auto" : ""

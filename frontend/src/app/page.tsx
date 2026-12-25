@@ -5,7 +5,7 @@ import Tech from "@/components/main/Tech";
 
 export default function Home() {
   return (
-    <main>
+    <main className="[overflow-anchor:none]">
       <About />
       <Tech />
       <Projects />

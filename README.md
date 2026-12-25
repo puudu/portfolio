@@ -1,12 +1,23 @@
 # portfolio
 
-Frontend en Next.js (`frontend/`) y API en Django (`backend/`).
+Web en Next.js (`frontend/`) y API en Django (`backend/`). La web se publica en Vercel desde la rama `front`.
 
-## Desarrollo local
+## Frontend
 
-Requisitos: Podman y Node 26 (la versión está en `frontend/.nvmrc`).
+Requiere Node 26 (la versión está en `frontend/.nvmrc`).
 
-### Backend
+```sh
+cd frontend
+nvm install
+npm ci
+npm run dev
+```
+
+Abre http://localhost:3000. El contenido está en `frontend/src/data/data.json` y las imágenes en `frontend/public/img/`.
+
+## Backend (opcional)
+
+La web no lo usa actualmente; solo hace falta para trabajar en la API. Requiere Podman.
 
 Desde la raíz del repo, la primera vez:
 
@@ -32,22 +43,4 @@ podman start portfolio-db portfolio-backend
 podman exec -d portfolio-backend /venv/bin/python manage.py runserver 0.0.0.0:8000
 ```
 
-Carga el contenido en http://localhost:8000/admin/. La página necesita un registro `About` con id 1.
-
-### Frontend
-
-Crea `frontend/.env.local`:
-
-```sh
-NEXT_PUBLIC_BACKEND_DOMAIN=http://localhost:8000
-NEXT_PUBLIC_BACKEND_HOST_NAME=localhost
-```
-
-```sh
-cd frontend
-nvm install
-npm ci
-npm run dev
-```
-
-Abre http://localhost:3000. Las imágenes por `http` solo se permiten en desarrollo; en producción el backend debe usar `https`.
+Carga el contenido en http://localhost:8000/admin/.

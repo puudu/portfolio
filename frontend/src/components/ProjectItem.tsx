@@ -9,7 +9,7 @@ import { faGlobe } from "@fortawesome/free-solid-svg-icons";
 interface Props {
   title: string;
   description: string;
-  screenshotUrl: string;
+  screenshotPath: string;
   techs: string[];
   gitHubUrl: string | null;
   deployUrl: string | null;
@@ -19,35 +19,38 @@ interface Props {
 const ProjectItem = ({
   title,
   description,
-  screenshotUrl,
+  screenshotPath,
   techs,
   gitHubUrl,
   deployUrl,
   playStoreUrl,
 }: Props) => {
   return (
-    <Window title={title}>
+    <Window title={title} className="">
       <div className="p-2">
         <Image
-          src={screenshotUrl}
+          src={screenshotPath}
           width={1000}
           height={0}
           alt={title}
           className="object-cover transition-transform duration-500 group-hover:scale-125 rounded-xs"
         />
-        <ul className="grid grid-cols-5 gap-2 mt-2">
-          {techs.map((tech) => (
-            <li
-              key={techs.indexOf(tech)}
-              className="bg-custom-brown-4 text-custom-brown-1 rounded-md text-center text-lg"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-        <p className="text-lg">{description}</p>
-        <div className="flex justify-end mt-12">
-          {playStoreUrl != null && (
+        <div className="h-56">
+          <ul className="grid grid-cols-5 gap-2 mt-2">
+            {techs.map((tech, index) => (
+              <li
+                key={index}
+                className="bg-custom-brown-4 text-custom-brown-1 rounded-md text-center text-lg"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+          <p className="text-lg ">{description}</p>
+        </div>
+
+        <div className="flex justify-end self-end">
+          {playStoreUrl != "" && playStoreUrl != null && (
             <RedirectButtom
               className="ml-2 transition-all duration-200"
               title="Play Store"
@@ -55,7 +58,7 @@ const ProjectItem = ({
               url={playStoreUrl}
             />
           )}
-          {deployUrl != null && (
+          {deployUrl != "" && deployUrl != null && (
             <RedirectButtom
               className="ml-2 transition-all duration-200"
               title="Despliegue"
@@ -63,10 +66,10 @@ const ProjectItem = ({
               url={deployUrl}
             />
           )}
-          {gitHubUrl != null && (
+          {gitHubUrl != "" && gitHubUrl != null && (
             <RedirectButtom
               className="ml-2 transition-all duration-200"
-              title="GitHub"
+              title="Repositorio"
               icon={faGithub}
               url={gitHubUrl}
             />

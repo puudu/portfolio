@@ -28,19 +28,19 @@ export default async function Contact() {
           title="GitHub"
           url={data.url_github}
           icon={faGithub}
-          className=""
+          className="bg-custom-brown-1"
         />
         <RedirectButtom
           title="LinkedIn"
           url={data.url_linkedin}
           icon={faLinkedin}
-          className=""
+          className="bg-custom-brown-1"
         />
         <RedirectButtom
           title="Email"
           url={`mailto:${data.email}`}
           icon={faEnvelope}
-          className=""
+          className="bg-custom-brown-1"
         />
       </div>
     </div>

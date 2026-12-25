@@ -74,7 +74,7 @@
   "projects": [
     {
       "title": "Busca servicios App",
-      "description": "Aplicación web diseñada para conectar usuarios que buscan y ofrecen servicios, permitiendo a los usuarios publicar y encontrar una amplia variedad de servicios. Incluye un sistema ",
+      "description": "Aplicación web diseñada para conectar usuarios que buscan y ofrecen servicios, permitiendo a los usuarios publicar y encontrar una amplia variedad de servicios. Incluye un sistema de reseñas y puntuaciones, filtros avanzados y un panel de administración para moderar las publicaciones.",
       "screenshot_path": "/img/screenshots/busca-servicios.png",
       "technologies": [
         "TypeScript",
@@ -164,7 +164,7 @@
         "REST API",
         "MySQL"
       ],
-      "url_github": "https://github.com/puudu/django-communities-posts",
+      "url_github": "",
       "url_deploy": "",
       "url_playstore": ""
     },
@@ -182,7 +182,7 @@
       "description": "Aplicación de Android, desarrollada en Java utilizando Android Studio, es un simple CRUD (Crear, Leer, Actualizar, Eliminar) de tareas, respaldado por Firebase como base de datos en la nube. La aplicación permite a los usuarios gestionar sus tareas y mantener un seguimiento de sus actividades diarias.",
       "screenshot_path": "/img/screenshots/lista_tareas_android.png",
       "technologies": ["Android", "Java", "Firebase"],
-      "url_github": "https://github.com/puudu/portfolio",
+      "url_github": "https://github.com/puudu/ListaTareas",
       "url_deploy": "",
       "url_playstore": ""
     },

@@ -29,7 +29,6 @@ export default async function Projects() {
       <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-5 mx-2 md:mx-16">
         {data.projects.map(
           (project: {
-            id: number;
             title: string;
             description: string;
             screenshot_path: string;
@@ -39,7 +38,7 @@ export default async function Projects() {
             url_playstore: string;
           }) => (
             <ProjectItem
-              key={project.id}
+              key={project.title}
               title={project.title}
               description={project.description}
               screenshotPath={project.screenshot_path}
